@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机场自愈 · Airport Heal — 机场节点自动故障转移</title>
+<meta name="description" content="机场节点总挂?固定用最优的一条,它挂了秒切备用,恢复自动切回,换线不断连接。macOS,复用 Shadowrocket 节点。">
+<style>
+  :root{
+    --bg:#0A0C10; --panel:#12161E; --panel2:#0D1119; --line:#222A36; --line2:#1A212B;
+    --ink:#E9EEF5; --dim:#8A94A6; --faint:#5B6474;
+    --amber:#F0883E; --green:#3FB950; --red:#FF5C57;
+    --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1200px 500px at 70% -10%,rgba(240,136,62,.06),transparent)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header{padding:64px 0 30px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--amber);display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--amber);display:inline-block}
+  h1{font-size:40px;line-height:1.14;font-weight:800;letter-spacing:-.01em;margin:16px 0 12px}
+  h1 .q{color:var(--amber)}
+  .sub{color:var(--dim);font-size:16px;max-width:600px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pill{font-family:var(--mono);font-size:11.5px;color:var(--dim);border:1px solid var(--line);padding:5px 11px;border-radius:999px;background:var(--panel2)}
+  .pill b{color:var(--green);font-weight:600}
+  .hero{margin:34px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .hero img{width:100%;display:block}
+  section{margin:44px 0}
+  h2.sec{font-size:13px;font-family:var(--mono);letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-bottom:18px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card .ft{font-weight:700;font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+  .card .ft::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .card p{color:var(--dim);font-size:14px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+  .num{font-family:var(--mono);font-size:12px;color:var(--bg);background:var(--amber);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:700;flex:none;margin-top:2px}
+  .step .body{flex:1;min-width:0}
+  .step h3{font-size:15.5px;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--dim);font-size:14px;margin-bottom:8px}
+  .code{position:relative;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:12px 14px;font-family:var(--mono);font-size:13px;color:#cbd3df;overflow-x:auto;white-space:pre}
+  .copy{position:absolute;top:8px;right:8px;font-family:var(--sans);font-size:11px;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+  .copy:hover{color:var(--ink);border-color:#39424f}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line2)}
+  th{color:var(--dim);font-weight:600;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--green)}
+  .limits{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px}
+  .limits li{color:var(--dim);font-size:14px;margin:8px 0 8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0 60px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--amber);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media(max-width:640px){h1{font-size:31px}.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">SING-BOX · macOS</div>
+    <h1>机场<span class="q">总挂</span>？<br>自动切到能用的那条节点。</h1>
+    <p class="sub">固定用最优的一条,它挂了秒切备用,恢复了自动切回,换线不掐正在传的连接。复用你 Shadowrocket 里已有的节点,一个安装脚本搞定。</p>
+    <div class="pills">
+      <span class="pill">平台 <b>macOS</b></span>
+      <span class="pill">引擎 <b>sing-box</b></span>
+      <span class="pill">依赖 <b>Shadowrocket</b></span>
+      <span class="pill"><b>MIT</b> 开源</span>
+    </div>
+  </header>
+
+  <div class="hero"><img src="docs/architecture.png" alt="架构图"></div>
+
+  <section>
+    <h2 class="sec">特性</h2>
+    <div class="feat">
+      <div class="card"><div class="ft">秒级故障转移</div><p>当前节点连续几次探不通,自动切到健康的备用,约 10–30 秒。</p></div>
+      <div class="card"><div class="ft">主力自动归位</div><p>挂掉的主力恢复后自动切回,平时固定一条、不乱动。</p></div>
+      <div class="card"><div class="ft">换线不断连接</div><p>切换走接口指令、进程不重启,正在下载上传的一秒不停。</p></div>
+      <div class="card"><div class="ft">全死自愈</div><p>所有节点被机场整批换掉时,自动重读你的节点、重建配置。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">安装</h2>
+    <div class="step"><div class="num">0</div><div class="body"><h3>前提</h3><p>macOS,已装 Shadowrocket 并加好你自己的机场订阅(工具复用它已解码的节点,不含任何密钥)。</p></div></div>
+    <div class="step"><div class="num">1</div><div class="body"><h3>下载</h3>
+      <div class="code"><button class="copy" onclick="cp(this,'git clone https://github.com/Hype-yolo/airport-heal.git\ncd airport-heal')">复制</button>git clone https://github.com/Hype-yolo/airport-heal.git
+cd airport-heal</div></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h3>安装</h3><p>默认日本、本地端口 7799;换地区/端口:<code style="font-family:var(--mono);color:var(--amber)">./install.sh "香港|HK" 7788</code></p>
+      <div class="code"><button class="copy" onclick="cp(this,'./install.sh')">复制</button>./install.sh</div></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h3>让程序用它</h3><p>把要防挂的程序代理指向 127.0.0.1:7799,或设环境变量:</p>
+      <div class="code"><button class="copy" onclick="cp(this,'export HTTPS_PROXY=http://127.0.0.1:7799')">复制</button>export HTTPS_PROXY=http://127.0.0.1:7799</div></div></div>
+  </section>
+
+  <section>
+    <h2 class="sec">两个版本</h2>
+    <table>
+      <tr><th></th><th>基础版 · 一个 .conf</th><th>进阶版 · sing-box</th></tr>
+      <tr><td>安装</td><td>导入一个文件</td><td>跑一次 install.sh</td></tr>
+      <tr><td>换线掐不掐连接</td><td>可能掐</td><td><b>不掐</b></td></tr>
+      <tr><td>全死自愈</td><td>靠 Shadowrocket 更新订阅</td><td><b>自动重读节点</b></td></tr>
+      <tr><td>适合</td><td>图省事</td><td>要稳、长连接场景</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">诚实边界</h2>
+    <div class="limits"><ul>
+      <li>节点在你传输正中间猝死的那一个请求还是会断,但秒级切下一条、不再卡几分钟。</li>
+      <li>挑节点尽量跨不同机场 / 不同入口,冗余才是真的(同一台机器的不同端口一荣俱荣一损俱损)。</li>
+      <li>目前只在 macOS + Shadowrocket 上跑。</li>
+    </ul></div>
+  </section>
+
+  <footer>
+    <span>机场自愈 · Airport Heal — MIT</span>
+    <a href="https://github.com/Hype-yolo/airport-heal">GitHub 源码 →</a>
+  </footer>
+</div>
+<script>
+function cp(btn,text){navigator.clipboard.writeText(text).then(()=>{const o=btn.textContent;btn.textContent='已复制';setTimeout(()=>btn.textContent=o,1200)})}
+</script>
+</body>
+</html>
