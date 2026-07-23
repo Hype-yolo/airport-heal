@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 940" font-family="PingFang SC, -apple-system, 'Helvetica Neue', sans-serif">
+<rect width="480" height="940" fill="#0b0b0e"/>
+<!-- 手机边框 -->
+<rect x="14" y="14" width="452" height="844" rx="42" fill="#050506" stroke="#1a1a1e" stroke-width="2"/>
+<rect x="24" y="24" width="432" height="824" rx="34" fill="#000000"/>
+<!-- 状态栏 -->
+<text x="52" y="62" fill="#ffffff" font-size="15" font-weight="600">9:41</text>
+<g fill="#ffffff"><rect x="388" y="50" width="4" height="12" rx="1"/><rect x="395" y="46" width="4" height="16" rx="1"/><rect x="402" y="42" width="4" height="20" rx="1"/>
+<rect x="416" y="46" width="18" height="12" rx="3" fill="none" stroke="#ffffff" stroke-width="1.5"/><rect x="419" y="49" width="11" height="6" rx="1.5"/></g>
+<text x="240" y="112" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Shadowrocket</text>
+<text x="52" y="168" fill="#8e8e93" font-size="14" font-weight="600">我的机场（你自己的订阅）</text>
+<rect x="40" y="186" width="400" height="52" rx="0" fill="none"/>
+<circle cx="58" cy="212" r="7" fill="#ff453a"/>
+<text x="80" y="210" fill="#ffffff" font-size="18" font-weight="500">香港 01</text>
+<text x="80" y="229" fill="#8e8e93" font-size="12.5" font-family="'SF Mono', ui-monospace, Menlo, monospace">SHADOWSOCKS</text>
+<text x="390" y="217" fill="#30d158" font-size="13.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" text-anchor="end">32ms</text>
+
+<line x1="40" y1="238" x2="440" y2="238" stroke="#2f2f33" stroke-width="1"/>
+<rect x="40" y="238" width="400" height="52" rx="0" fill="none"/>
+<circle cx="58" cy="264" r="7" fill="#ff453a"/>
+<text x="80" y="262" fill="#ffffff" font-size="18" font-weight="500">香港 02</text>
+<text x="80" y="281" fill="#8e8e93" font-size="12.5" font-family="'SF Mono', ui-monospace, Menlo, monospace">SHADOWSOCKS</text>
+<text x="390" y="269" fill="#30d158" font-size="13.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" text-anchor="end">45ms</text>
+
+<line x1="40" y1="290" x2="440" y2="290" stroke="#2f2f33" stroke-width="1"/>
+<rect x="40" y="290" width="400" height="52" rx="0" fill="none"/>
+<circle cx="58" cy="316" r="7" fill="#30d158"/>
+<text x="80" y="314" fill="#ffffff" font-size="18" font-weight="500">日本 01</text>
+<text x="80" y="333" fill="#8e8e93" font-size="12.5" font-family="'SF Mono', ui-monospace, Menlo, monospace">SHADOWSOCKS</text>
+<text x="390" y="321" fill="#30d158" font-size="13.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" text-anchor="end">58ms</text>
+
+<line x1="40" y1="342" x2="440" y2="342" stroke="#2f2f33" stroke-width="1"/>
+<rect x="40" y="342" width="400" height="52" rx="0" fill="none"/>
+<circle cx="58" cy="368" r="7" fill="#30d158"/>
+<text x="80" y="366" fill="#ffffff" font-size="18" font-weight="500">日本 02</text>
+<text x="80" y="385" fill="#8e8e93" font-size="12.5" font-family="'SF Mono', ui-monospace, Menlo, monospace">SHADOWSOCKS</text>
+<text x="390" y="373" fill="#ff453a" font-size="13.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" text-anchor="end">超时</text>
+
+<line x1="40" y1="394" x2="440" y2="394" stroke="#2f2f33" stroke-width="1"/>
+<rect x="40" y="394" width="400" height="52" rx="0" fill="none"/>
+<circle cx="58" cy="420" r="7" fill="#0a84ff"/>
+<text x="80" y="418" fill="#ffffff" font-size="18" font-weight="500">新加坡 01</text>
+<text x="80" y="437" fill="#8e8e93" font-size="12.5" font-family="'SF Mono', ui-monospace, Menlo, monospace">SHADOWSOCKS</text>
+<text x="390" y="425" fill="#30d158" font-size="13.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" text-anchor="end">71ms</text>
+
+<line x1="40" y1="446" x2="440" y2="446" stroke="#2f2f33" stroke-width="1"/>
+<rect x="40" y="446" width="400" height="52" rx="0" fill="none"/>
+<circle cx="58" cy="472" r="7" fill="#0a84ff"/>
+<text x="80" y="470" fill="#ffffff" font-size="18" font-weight="500">美国 01</text>
+<text x="80" y="489" fill="#8e8e93" font-size="12.5" font-family="'SF Mono', ui-monospace, Menlo, monospace">SHADOWSOCKS</text>
+<text x="390" y="477" fill="#8e8e93" font-size="13.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" text-anchor="end">153ms</text>
+
+<line x1="40" y1="498" x2="440" y2="498" stroke="#2f2f33" stroke-width="1"/>
+<rect x="40" y="540" width="400" height="70" rx="14" fill="#1c1c1e"/>
+<text x="240" y="570" fill="#8e8e93" font-size="14" text-anchor="middle">这份配置不含任何节点</text>
+<text x="240" y="594" fill="#8e8e93" font-size="14" text-anchor="middle">靠你自己订阅里的这些节点做自动切换</text>
+<!-- 说明条 -->
+<rect x="0" y="870" width="480" height="70" fill="#0b0b0e"/>
+<text x="240" y="910" fill="#ffffff" font-size="21" font-weight="600" text-anchor="middle">① 先加好你的机场订阅</text>
+</svg>

@@ -15,19 +15,21 @@
 
 Shadowrocket 自带 `fallback`（故障转移）组：用列表里第一条能连的节点，它挂了自动切下一条，它恢复了自动切回，而且不像 `url-test` 那样比速度乱切。
 
-新建一个 `.conf`，核心就这几行：
+直接下载现成的 [shadowrocket-basic.conf](../shadowrocket-basic.conf)（已含国内直连规则），或自己新建，核心就这几行：
 
 ```ini
 [Proxy Group]
-# 自动挑订阅里的日本节点做故障转移；换地区改 policy-regex-filter 的关键词
-日本接管 = fallback, policy-regex-filter=(?i)日本|Japan|JP|🇯🇵, interval=45, timeout=5, url=http://cp.cloudflare.com/generate_204
-出口 = select, 日本接管, DIRECT
+# 从订阅里按【文字】关键词自动挑节点做故障转移；换地区改 policy-regex-filter
+自动切换 = fallback, policy-regex-filter=(?i)日本|Japan|JP, interval=45, timeout=5, url=http://cp.cloudflare.com/generate_204
 
 [Rule]
-FINAL, 出口
+GEOIP, CN, DIRECT
+FINAL, 自动切换
 ```
 
 **用法**：Shadowrocket → 先加好你自己的机场订阅 → 设置 · 配置 · 从文件/链接添加导入这个 `.conf` → 选中它。三步。
+
+> ⚠️ **换地区的一个大坑**：`policy-regex-filter` 要用**文字**关键词（`日本|Japan`），**别只用国旗 emoji `🇯🇵`**——很多机场的节点名里根本没旗子，只有「日本 01」「Japan-05」这种文字，只填 emoji 会一个都匹配不到、组是空的、直接连不上。想用全部节点就把关键词换成一个点 `.`。
 
 ---
 
